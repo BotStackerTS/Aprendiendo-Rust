@@ -71,6 +71,28 @@ Espacio de comentarios
         Si quieres actualizar una Crate , cargo te permite usar "cargo update", que ignora "Cargo.lock" y actualiza a la ultima version de la Crate que hayas especificado en "Cargo.toml"
         Es importante recordar que el lugar donde tengas tu codigo debe llamarse main.rs o de lo contrario no se podra actualizar
 
+        "use rand::prelude::*" permite que nuestro programa use los items de la caja rand (rand crate)
+        "rand::rng" es una funcion que nos da un numero aleatorio que usaremos
+        "random_range" es un metodo para el generador de numero aleatorio (el anteriormente mencionado)
+            Este metodo esta definido con RngExt que es un atributo parte del modulo "rand::prelude"
+            El metodo toma una expresion de rango como argumento y genera un numero aleatorio en base a ese rango
+                inicio..=final  
+
+        Para manejar distintos tipos de valores que ingrese el usuario y compararlos con el numero a adivinar
+            usaremos "std::cmp::Ordering" 
+            use std::cmp::Ordering 
+                std = estandar
+                cmp = compare = comparar
+                ordering = ordenar 
+        El tipo "ordering" es otro enum que tiene las variantes Less, Greater y Equal. Son los 3 tipos de salidas cuando comparas 2 numeros
+            usamos la exprecion "match" para tomar decisiones en base a que variante de Ordering tenemos presente cuando se compara
+
+        El programa no puede comparar un string con un numero, ya que son distintos tipos de datos.
+            string = cadena de CARACTERES
+            numero = puede ser i32 (numero de 32 bit) , u32 (unsigned 32 bit number), i64 (numero de 64 bits)
+
+
+
 
 */
 
@@ -78,13 +100,14 @@ Espacio de comentarios
 use std::cmp::Ordering; // 1.  
 use std::io; // 2. Libreria Input/Output
 
-use rand::prelude::*;
+use rand::prelude::*; // Modulo que contiene las partes mas comunmente usadas de la caja rand
 
 // PROCESO
 fn main() { // 3. Funcion Main
-    println!("Guess the number!");
+    println!("Guess the number!"); //Imprime por pantalla
 
-    let secret_number = rand::rng().random_range(1..=100);
+    let secret_number = rand::rng().random_range(1..=100); //crea una constante, que toma un valor
+                                                           //de 1 a 100                            
 
     loop {
         println!("Please input your guess.");
