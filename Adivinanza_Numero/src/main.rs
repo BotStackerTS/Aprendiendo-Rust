@@ -90,14 +90,63 @@ Espacio de comentarios
         El programa no puede comparar un string con un numero, ya que son distintos tipos de datos.
             string = cadena de CARACTERES
             numero = puede ser i32 (numero de 32 bit) , u32 (unsigned 32 bit number), i64 (numero de 64 bits)
+        
+        Una expresión "match" está compuesta por "arms". Un "arm" consiste en un patrón contra el que coincidir, 
+        y el código que se debe ejecutar si el valor dado para que coincida se ajusta al patrón de ese "arm".
+            Rust toma el valor dado para que coincida y mira a través del patrón de cada "arm" a su vez. 
+            Los patrones y la construcción de "match" son poderosas características de Rust
+                te permiten expresar una variedad de situaciones que tu código podría encontrar
 
+        Un ejemplo: comparar 50 con 38, el metodo "cmp" va a retornar "Ordering::Greater" porque 50 es mayor que 38
+        La expresion "match" va a conseguir el valor "Ordering::Greater" y va a revisar cada patron de "arm"
+            "Ordering::Less" no coincide con "Ordering::Greater" entonces ignora ese "arm"
+            "Ordering::Greater" si coincide y entonces ejecuta el codigo asociado a "Ordering::Greater"
+                como resultado imprime por pantalla "Too big!"
 
+        Continuando con la comparacion y porque no funciona comparar una string con un int (una cadena de caracteres con un numero entero)
+            La solucion a esa problematica es convertir esa string a un numero (se recibe 38 como string y lo transformamos a numero u32)
+            "let guess: u32 = guess.trim().parse().expect("Please type a number!")"
+        Creamos una variable tipo inmutable llamada guess (let guess) 
+            usa el mismo nombre que la variable anterior, porque rust nos permite sombrear el valor previo de guess
+            sombrear significa reutilizar el nombre de la variable para forzar a crear 2 variables unicas
+                guess_str y guess
+        Unimos esta nueva variable con la expresion "guess.trim().parse()"
+            "guess" en esa expresion hace referencia a la guess anteriormente utilizada que contiene una string
+            "trim" es un metodo que elimina de la instancia String cualquier espacio en blanco del inicio y del final
+                es necesario realizar "trim" para convertirlo a u32
+            "parse" es un metodo que convierte una string a otro tipo de dato, aqui lo usamos para convertirlo a un numero u32
+                Necesitamos decirle a Rust el tipo de numero exacto al que queremos convertir, usando "let guess : u32"
+                    ":" despues de "guess" le dice a Rust que nosotros vamos a anotar ese tipo de variable
+                Solo funcionara si los caracteres pueden ser logicamente convertidos a numeros, si dice "cinco" no funcionaria
+        Como mencione anteriormente, los metodos devuelven un tipo de Resultado
+            Si el metodo "parse" devuelve un Err , entonces usaremos "expect" para detener la ejecucion del programa y mostrar un mensaje
+            Si devuelve un Ok, entonces significa que se pudo convertir a un numero y "expect" va a retornar el valor del numero
+    Para permitir multiples adivinanzas, usaremos un Bucle
+        La palabra "loop" crea un bucle infinito, lo usaremos para darle al usuario varias oportunidades
+            usamos: loop {} , dentro de los corchetes {} se ira repitiendo todo de forma indefinida
+        El problema con un bucle es infinito es que el programa nunca va a terminar
+            hay 2 ocasiones donde el programa termina: cuando ingresa algo que no es un numero/no puede ser transformado y cuando adivina correctamente
+            Anteriormente vimos "Ordering::Less","Ordering::Greater" y tambien tenemos "Ordering::Equal"
+                Suponiendo que el usuario ingresa el numero adivinado, entraria en "Ordering::Equal"
+            Con esa condicion, el usuario adivino, por ende tiene que terminar el programa
+        Usaremos "break" para terminar el programa cuando se adivine
+    Para manejar el ingreso de cualquier otra cosa que no sea convertible a numero
+        utilizaremos "match" en vez de "expect"
+        "let guess: u32 = match guess.trim().parse()"
+            como sabemos parse devuelve resultados: Ok y Err
+            con match manejamos esos resultados:
+                Ok(num) => num,
+                Err(_) => continue,
+            "_" es una forma de agarrar cualquier valor no importa que tipo de infomracion sea
+            "continue" significa que el programa va a seguir a la siguiente instancia del bucle, va a repetirse
+
+De esa forma armamos un juego de adivinanzas
 
 
 */
 
 // AMBIENTE 
-use std::cmp::Ordering; // 1.  
+use std::cmp::Ordering; // 1. Libreria para Comparar
 use std::io; // 2. Libreria Input/Output
 
 use rand::prelude::*; // Modulo que contiene las partes mas comunmente usadas de la caja rand
@@ -109,7 +158,7 @@ fn main() { // 3. Funcion Main
     let secret_number = rand::rng().random_range(1..=100); //crea una constante, que toma un valor
                                                            //de 1 a 100                            
 
-    loop {
+    loop {  //Bucle que repite lo siguiente:
         println!("Please input your guess.");
 
         let mut guess = String::new();
