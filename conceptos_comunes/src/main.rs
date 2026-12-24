@@ -1,3 +1,131 @@
+/*
+    Variables y Mutabilidad
+        Por defecto las variables son inmutables (se tratan como constantes, 
+        pero veremos mas adelante por que no se llaman constantes realmente,
+        es decir no cambian su valor a lo largo de la ejecucion del sistema)
+        
+        Si crearas un programa en rust basico y compilas lo siguiente:
+            fn main() {
+                let x = 5;
+                println!("The value of x is: {x}");
+                x = 6;
+                println!("The value of x is: {x}");
+            }
+        Al compilarlo saldra un error de "cannot assing twice to inmutable variable 'x'"
+            No se puede asignar 2 veces un valor a una variable INMUTABLE
+
+        En cambio si cambiamos "let x" por "let mut x" y compilamos:
+            fn main() {
+                let mut x = 5;
+                println!("The value of x is: {x}");
+                x = 6;
+                println!("The value of x is: {x}");
+            }
+        Esta vez no nos saldra ningun tipo de error ya que como vimos agregamos MUT 
+            mut = mutabilidad = puede cambiar de valor a lo largo de la ejecucion del programa
+
+    CONSTANTES
+        Declarando constantes: Son parecidas a las variables inmutables pero este tipo de dato
+            no puede cambiar, ni usando "mut"
+        Se define: const NUMERO_CERO = 0
+            "const" = constante 
+        Por conveniencia, en Rust se utilizan mayusculas y guiones bajos para los nombres de constantes
+
+    SHADOWING
+        Es basicamente ensombrecer variables
+        Puedes declarar una nueva variable con el mismo nombre que la variable previa
+            haciendo que esta utlima quede "en la sombra" de la nueva variable
+        ¿Como se puede entender esto de otra forma?
+            Creas: let x = 10;
+            Modificas: let  x = 15;
+        El compilador de Rust unicamente va a leer 15
+        Tomemos en cuenta el concepto de "foco" o "scope", utilizando {} (corchetes) puedes colocar un foco a una parte del programa
+            Ejemplo:
+            fn main() {
+                let x = 5;
+
+                let x = x + 1;
+
+                {
+                    let x = x * 2;
+                    println!("The value of x in the inner scope is: {x}");
+                }
+
+                println!("The value of x is: {x}");
+            }
+            "x" toma valor 5, luego x+1=6 ; dentro del "foco" {} se le coloca valor 12
+            Entonces imrpime 12 luego 6 (pruebalo)
+
+            Es distinto de usar mut, ya que si colocamos let x = 2; luego let mut x = 3; el compilador nos suelta error
+                Usando "let" podemos realizar unas cuantas transformaciones en un valor
+                    pero la variable tiene que ser inmutable despues de esas transformaciones
+            La otra diferencia es que creamos una nueva variable con el mismo nombre
+                Supongamos lo siguiente, queremos el numero de espacios vacios:
+                    let spaces = "   ";
+                    let spaces = spaces.len();
+                Podremos conseguir cuanto es la longitud de ese espacio vacio
+            "shadowing" nos evita tener que buscar nombres
+
+    Tipos de Datos:
+        Cada valor en Rust es un tipo de dato, que dice al compilador
+            de que dato esta siendo espicificado para saber como trabajar con eso.
+        Tener en cuenta que Rust necesita saber que tipo de variables estamos usando
+            el compilador usualmente puede inferir que tipo de datos queremos
+                en base al valor y como lo usamos
+        En casos donde usamos muchos tipos de datos, tales como convertir una string a numero
+            usando "parse". Añadimos notaciones como:
+                let guess: u32 = "42".parse().expect("Not a number!");
+            Sin "u32" Rust muestra un error, ya que necesita mas informacion para determinar
+                el tipo de dato que estamos usando.
+
+        Tipos Escalares:
+            "scalar type" representa un solo valor, Rust tiene 4 valores escalares primarios
+                integers = enteros ej: 23
+                floating-point numbers = numeros con coma ej: 32,32
+                Booleans = Booleano = VERDADERO O FALSO
+                characters = caracteres = letras
+        
+            Tipos Enteros (Integers)
+                Numero sin una componente fraccionaria, inician con "i" usando 32 bits de espacio
+                Tambien puede iniciar con "u". ¿Que es "i" o "u"?
+                    i = signed = con signo = puede ser positivo o negativo
+                    u = unsigned = sin signo = unicamente positivo
+                Tamaños en bits: 8, 16, 32 , 64, 128, dependiente de la arquitectura
+                i8/u8 ; i16/u16 ; i32/u32 ; i64/u64 ; i128/u128 ; isize/usize
+
+                La cantidad que cada numero puede almacenar es:
+                    [−2^(n − 1)] a [2^(n − 1)− 1] para numeros con simbolo
+                        ejemplo 8 bits, n=8 representa desde -128 a 127
+                    2^n − 1 para numeros sin simbolo
+                        ejemplo 8 bits, n=8 representa de 0 a 255
+                Los "depende de la arquitectura", cambian de 32 a 64. Cada arquitectura de computadora
+                    puede ser de 32 o 64 bits
+                
+                La representacion puede ser decimal, hexadecimal, octal, binaria y byte
+                    Tabla:
+                        Numero Literal  Ejemplo
+                        Decimal                 98_222
+                        Hex	                    0xff
+                        Octal	                0o77
+                        Binary	                0b1111_0000
+                        Byte (u8 unicamente)    b'A'
+                
+                Puede existir un error de tipo "overflow" o sobreflujo
+                    ocurre cuando se especifica un tamaño y se ingresa/asigna un numero mayor a ese tamaño
+                    ejemplo: u8 maximo valor 255, y se le asigna 256. Al compilarlo Rust lanza un error
+                    si usas --release , no mostrara ese error porque el compilador no controla si hay sobreflujo
+
+            Tipo coma flotante (floating-point)
+                Rust tiene 2 primitivas para los numeros con coma
+                    Son f32 y f64, 32 bits y 64 bits en tamaño
+                    De forma predeterminada el tipo es f64, ya que para las CPU's modernas
+                        tiene casi la misma velocidad f32 que f64, pero f64 tiene mayor precision
+                
+                
+*/
+
+
+
 fn main() {
     println!("Hello, world!");
 }
