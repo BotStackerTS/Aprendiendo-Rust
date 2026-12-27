@@ -121,11 +121,41 @@
                     De forma predeterminada el tipo es f64, ya que para las CPU's modernas
                         tiene casi la misma velocidad f32 que f64, pero f64 tiene mayor precision
                 
-                
+
+            Tipo Booleano:
+                Puede tener 2 valores, verdadero o falso, true y false
+   
+            Tipo Caracter:
+                Compone el alfabeto, es lo mas primitivo
+                    ejemplo: let c = 'z'; la variable "c" tiene valor 'z'
+                A diferencia de la "string", que precisamente se especifica con "" comillas dobles
+                    los caracteres individuales se usan con '' comillas individuales
+
+    Operaciones Numericas
+        Rust tiene soporte para las operaciones basicas de matematicas
+        adicion,sustraccion,multiplicacion, division y resto
+
+
+
+
 */
 
 
 
 fn main() {
     println!("Hello, world!");
+    let x = 2.0; // f64
+    let y: f32 = 3.0; // f32
+
+    let suma = 5 + 10; //adicion
+    let diferencia = 95.5 - 4.3; //sustraccion
+    let producto = 4 * 30; //multiplicacion
+    let cociente = 56.7 / 32.2; //division
+    let truncado = -5 / 3; // Resultado: -1
+    let resto= 43 % 5; // resto
+    let t = true;
+    let f: bool = false; //Notacion explicita
+    let c = 'z';
+    let z: char = 'Z'; // Notacion Explicita
+    let heart_eyed_cat = '😻';
 }
