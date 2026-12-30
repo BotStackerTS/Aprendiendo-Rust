@@ -135,7 +135,62 @@
         Rust tiene soporte para las operaciones basicas de matematicas
         adicion,sustraccion,multiplicacion, division y resto
 
+    Tipos Compuestos
+        Los "compound types" pueden agrupar multiples valores en un solo tipo
+        Rust tiene 2 tipos de compuestos primitivos, tuplas y arreglos (tuples and arrays)
 
+        Tipo Tupla
+            Es una forma general de agrupar numerosos valores con una variedad 
+                de tipos en un solo tipo compuesto.
+            La tupla tiene una longitud determinada, es decir una vez declarada no pueden cambiar
+            Para crear una tupla usamos comas separadas, como una lista de valores dentro de parentesis
+                Ejemplo: let tup: (i32, f64, u8) = (500, 6.4 , 1);
+            Los valores no tienen que ser los mismos
+                Opcionalmente agregamos el tipo de notacion de los numeros
+            Si llamasemos a la variable, obtendriamos todo
+                Si quisieramos un solo valor contenido, usaremos un patron para desconstruir
+                    let (x,y,z) = tup;
+            Asi si llamamos al valor de "y" obtenemos 6.4
+            Otro metodo es usar un periodo o "indice" con el "."
+                En el mismo ejemplo, si queremos el valor 500
+                    let quinientos = tup.0;
+                    let seis_punto_cuatro = tup.1;
+            El "." (punto) nos permite seleccionar uno de esos valores, empezando con el indice 0
+                El indice 0 seria el primer valor
+
+        El tipo arreglo
+            "Array type" es una coleccion de multiples valores, a diferenfcia de la tupla
+                los valores contenidos tienen que ser del mismo tipo
+            En la tupla vimos que puede contener valores numericos de distinto tipo
+            En el arreglo tienen que ser del mismo tipo
+            Tambien tiene una longitud determinada que no va a cambiar (en otros lenguajes si cambia)
+                let arreglo = [1,2,3,4,5];
+            En la tupla usamos (), en los arreglos usamos []
+                Los arreglos son utilies cuando quieres localizar datos en una pila
+                Tambien si quieres asegurarte que siempre tienes un numero fijo de elementos
+            El arreglo no es tan flexible como una variable de tipo vector
+            El vector es una coleccion similar, proporcionado por la libreria estandar
+                El vector si puede crecer o reducir en tamaño yq que sus contenidos viven en la cola
+            Los arreglos son utiles cuando sabes que tienes un numero fijo
+            En caso de que no sepas, usa un vector
+                let months = ["enero","febrero","marzo"];
+
+            Si quisieras definir un tamaño especfiico (como por ejemplo i32) se define:
+                let a: [i32; 5] = [1, 2, 3, 4, 5];
+                i32 es el tipo de cada elemento
+                5 indica cuantos elementos va a contener
+
+            Para contener 5 elementos con el valor 3, se puede definir de 2 formas
+                let a = [3; 5];
+                let a = [3, 3, 3, 3, 3];
+
+            Para acceder a un elemento de un arreglo, es parecido a la tupla
+                let primero = a[0];
+                let segundo = a[1];
+            ¿Que pasa si quisieras acceder a una posicion invalida?
+                Si tu arreglo tiene 5 elementos y quieres acceder al elemento 9
+                Rust lanzara un error de ejecucion ya que es un tipo invalido
+                Esto es un ejemplo de la seguridad de memoria en Rust
 
 
 */
